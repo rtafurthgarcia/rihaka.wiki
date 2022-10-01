@@ -42,11 +42,24 @@ The model you will create has to inherit this one abstract model.
 Its based on the [Active Record software pattern](https://blog.savetchuk.com/overview-of-the-active-record-pattern). In a nutshell, one object represents a database record. Each time you modify its attributes, in order for the modification to be applied, you'll have to call save() -> this one in turn will either insert or update the record behind it whenever _primaryKey is set, and delete() will delete it if necessary. 
 Each time you instantiate a new object from your model, unless you download your record via a get() method, it will assume its a brand new object that shall become a new record in your database. 
 
-The PDOconnection is basically your connection to the database. You will execute sql queries through it and it will give you back the rows. 
+The PDOconnection is your connection to the database. You will execute sql queries through it and it will give you back the rows. 
 
 # Step by step explanations
 ## 1. Create your view aka a brand new page
-in the [Views directory](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Views), create a new PHP file. This new file is gonna contain all your HTML code that you may dynamically tweak with PHP. Don't worry about the headers, the footers and the `<head>` section because your file is gonna automatically inherit all of them. You may find them in the [Base directory als in Views](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Views/Base). 
+In the [Views directory](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Views), create a new PHP file. This new file is gonna contain all your HTML code that you may dynamically tweak with PHP. Don't worry about the headers, the footers and the `<head>` section because your file is gonna automatically inherit all of them. You may find them in the [Base directory als in Views](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Views/Base). 
 
 Ofc you may also want to tweak the css or js if what bootstrap offers isnt sufficient. You will find all those stylesheets and js files under [Public directory](https://github.com/rtafurthgarcia/rihaka/tree/main/public)
+
+## 2. Create the model 
+In the [Models directory](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Models), create a new class extending (your so-called abstract model  in AbstractModel.php)[https://github.com/rtafurthgarcia/rihaka/blob/main/app/Core/AbstractModel.php]. You can take example in the other already existing models. It has to implement its own save() and delete() methods and ofc you will add all your entity's attributes as member variables. 
+
+## 3. Create the controller 
+In the [Controllers directory](https://github.com/rtafurthgarcia/rihaka/tree/main/app/Controllers), create a new class based on (this one )[https://github.com/rtafurthgarcia/rihaka/blob/main/app/Controllers/UserController.php]. Each function has its own route with a method (GET, PUT, DELETE, POST, etc.). `__constructor()` just defines the template directory and, well ofc, the template your view is gonna inherit from.
+
+## 4. Add the route 
+In the [Router.php file](https://github.com/rtafurthgarcia/rihaka/blob/main/app/Core/Router.php), add a new key as your "path" and the value as your method in your controller. As you may have noticed, the `get` in ` $app->get('/user/{username}', UserController::class . ':userAccount');` is just the HTTP method found in the first line of your request. It can be `GET`, `PUT`, `DELETE`, `POST` and many more as (seen here)[https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods]. You may use the same 'path' as long as you vary its methods and parameters. We may have to use (route groups)[https://www.slimframework.com/docs/v2/routing/groups.html] as to avoid repeating ourselves. 
+
+And voilà, now you gotta increment the modifications and see how it goes. Its all very empirical. 
+
+If you have questions regarding the slim framework, you will find everything (here)[https://www.slimframework.com/docs/v4/] ofc. Or just ask me lol. 
 
