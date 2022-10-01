@@ -10,4 +10,6 @@ Here are we gonna find all the resources regarding documentation.
 
 * Other documents related to the documentation we will have to upload are in [this directory.](https://github.com/rtafurthgarcia/rihaka/tree/main/doc)
 
+* Everyone can assign itself requirements that have to be done via [this project page.](https://github.com/users/rtafurthgarcia/projects/1) You can also get an overview of who does what and the general progression of everything.  
+
 Hope it helps :)
