@@ -63,4 +63,5 @@ In the [Router.php file](https://github.com/rtafurthgarcia/rihaka/blob/main/app/
 And voilà, now you gotta increment the modifications and see how it goes. Its all very empirical. 
 
 If you have questions regarding the slim framework, you will find everything (here)[https://www.slimframework.com/docs/v4/] ofc. Or just ask me lol. 
-
+## 5. Hit the route and debug
+Run the project with `F5`, open your browser (if it doesnt open magically all by itself) and enter your route such as `http://localhost:8082/user/rihaka`. Use VScode's assistance as much as you can for the debugging and stuff. Its much easier than figuring out what the 500 error page says. 
