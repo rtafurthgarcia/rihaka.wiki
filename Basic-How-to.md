@@ -14,7 +14,7 @@ First and foremost your have to understand the typical MVC-architecture that's c
 
 Also keep in mind that the controller is basically the "brain" of your architecture; it receives requests from the browser through routes, from those requests and their parameters, will gather the necessary data from the database through the model and use those data in the view, which is basically the HTML page you gonna return to your client. 
 
-# Process overview
+# How to create a whole new functioning page
 Now lets say you want to create a brand new page, lets say the about page.
 One can break the whole process down in the following steps: 
 1) create your view aka the page thats gonna be displayed to the user.
