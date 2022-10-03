@@ -1,7 +1,7 @@
 # Architecture
 Okay you may now ask yourself: but how am I supposed to develop anything? Whats the procedure?
 
-First and foremost your have to understand the typical MVC-architecture that's currently implemented in the project :
+First and foremost your have to understand the typical MVC-architecture that's currently implemented in the project. In the following diagram you will get to explore the life of a request on GET: /user/rihaka through the app and the implication and interaction it has between all the project's components. 
 
 ![MVC Architecture](https://i.imgur.com/QDcfEGg.jpg)
 
